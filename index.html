@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jotpaw for iPad and Mac</title>
+<meta name="description" content="A notes app for iPad that brings in your Mac screen. Drag a frame over a slide and it lands on your page, ready for your notes.">
+<meta property="og:title" content="Jotpaw: clip from your Mac, write on your iPad"><meta property="og:type" content="website">
+<meta property="og:description" content="A notes app for iPad that brings in your Mac screen."><meta property="og:image" content="https://jaser-prof.github.io/jotpaw/kaart.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="en" href="https://jaser-prof.github.io/jotpaw/"><link rel="alternate" hreflang="nl" href="https://jaser-prof.github.io/jotpaw/nl.html">
+<meta name="theme-color" content="#0d5c5c"><link rel="icon" href="icoon.svg"><link rel="apple-touch-icon" href="icoon.png">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c2224);--ink:light-dark(#12292b,#e8f1ef);--soft:light-dark(#4b6164,#a9bfbf);--line:light-dark(#d5dfdf,#28484a);--teal:#0d5c5c;--deep:#083f41;--sun:#f7b840;--red:#d2352b;--link:light-dark(#0d5c5c,#7fd0c8);
+--round:system-ui,-apple-system,"Segoe UI",sans-serif;--tint:light-dark(#eef4f2,#113033);--hand:"Bradley Hand","Noteworthy","Segoe Print",cursive}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}.in{max-width:1200px;margin:auto}
+h1,h2,h3{font-family:var(--round);font-weight:700;line-height:1.06;margin:0;letter-spacing:-.022em;text-wrap:balance}
+h1{font-size:clamp(36px,4.4vw,54px)}h2{font-size:clamp(28px,3vw,38px);line-height:1.12}h3{font-size:19px;line-height:1.3;letter-spacing:-.01em}
+p{margin:0;max-width:62ch}a{color:var(--link)}
+button{font:600 16px/1 system-ui,sans-serif;min-height:44px;padding:0 18px;border:0;border-radius:9px;cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+svg{display:block;max-width:100%}svg text{font-family:system-ui,sans-serif}svg .h{font-family:var(--hand);font-weight:700}
+
+.hero{background:var(--teal);color:#fff;padding-top:18px;padding-bottom:0;position:relative}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:90px;background:var(--bg)}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:2px 24px;margin-bottom:clamp(20px,3.5vw,44px)}
+nav a{color:#fff;text-decoration:none;min-height:44px;display:flex;align-items:center;gap:10px}nav a:hover{text-decoration:underline}
+nav a:first-child{font:700 21px var(--round);margin-right:auto}nav img{border-radius:9px;box-shadow:0 0 0 2px #ffffff30}
+.stage{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:28px clamp(24px,4vw,60px);position:relative;z-index:1}
+.lead{align-self:start}.lead p{font-size:19px;margin-top:16px;color:#d9ebe8}.lead .st{font-size:15px;color:var(--sun);font-weight:600;margin-top:12px}
+.mac{align-self:end;padding-bottom:36px}
+.lid{background:#16191b;border-radius:18px 18px 4px 4px;padding:12px 12px 16px;box-shadow:inset 0 0 0 2px #3b4144}
+#slide{width:100%;border-radius:6px;cursor:crosshair;touch-action:none;user-select:none;-webkit-user-select:none}
+.base{height:16px;margin:0 -3.5%;background:linear-gradient(#dfe5e6,#9aa7aa);border-radius:3px 3px 14px 14px;position:relative}
+.base::after{content:"";position:absolute;left:43%;right:43%;height:6px;background:#87959a;border-radius:0 0 6px 6px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:-4px;margin-bottom:14px;align-items:center}
+.ctl button{background:var(--deep);color:#fff}.ctl button[aria-pressed=true]{background:#fff;color:var(--teal)}
+.ctl #add{background:var(--sun);color:#12292b;margin-left:auto}
+.pad{grid-column:2;grid-row:1/3;background:#16191b;border-radius:34px;padding:16px;box-shadow:inset 0 0 0 2px #3b4144,0 26px 50px #04262866;align-self:start}
+.glass{background:#eef1f3;border-radius:20px;overflow:hidden;color:#12292b}
+.top{display:flex;align-items:center;padding:4px 6px;gap:2px}.top b{flex:1;padding-left:10px;font-size:15px}
+.top button{background:none;color:var(--teal);padding:0;width:44px;font-size:22px}.top button:disabled{color:#b4bfc2;cursor:default}.top span{font-variant-numeric:tabular-nums;font-size:15px}
+#page{width:100%;background:#fff;touch-action:pan-y;cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Ccircle cx='6' cy='6' r='3' fill='%231f5fd6'/%3E%3C/svg%3E") 6 6,crosshair}
+
+h2+p{margin-top:16px}h2~p+p{margin-top:12px}main p{font-size:18px}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:36px clamp(32px,6vw,96px);align-items:center}.sub{margin-top:32px}.sub+dl{margin-top:12px}.kat{background:#d8ebe6;padding:3% 4%}
+dl{margin:0}dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:4px 24px;padding:18px 0;border-top:1px solid var(--line)}dl>div:last-child{border-bottom:1px solid var(--line)}dt{font-weight:600}dd{margin:0;color:var(--soft)}
+.tint{background:var(--tint)}.tint+.line{padding-top:clamp(48px,7vw,96px)}
+.study{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px clamp(24px,3vw,40px);margin-top:40px}figure{margin:0;display:flex;flex-direction:column}figcaption{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:center;min-height:44px;margin-top:14px;font-size:15px;color:var(--soft)}
+.study img,.sheet{flex:1;object-fit:cover;object-position:0 40%;border:1px solid var(--line);border-radius:12px}
+.drie{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(24px,4vw,56px);margin-top:44px}.drie p{color:var(--soft);font-size:17px;margin-top:6px}
+.prijs .big{font-size:clamp(34px,4vw,50px);font-weight:700;letter-spacing:-.025em;line-height:1.1}.prijs p+p{margin-top:12px}
+.sheet{background:#fff repeating-linear-gradient(#fff 0 43px,#ccd6e0 43px 44px);padding:22px 26px;background-position:0 14px;font:700 23px/44px var(--hand);color:#1b3f8f}
+.sheet div{display:block}.tape{font:inherit;line-height:34px;min-height:36px;padding:0 10px;border-radius:3px;background:var(--red);color:transparent;vertical-align:baseline}
+.tape[aria-pressed=true]{background:#d2352b22;color:#1b3f8f;box-shadow:inset 0 0 0 2px #d2352b66}
+.act{display:flex;gap:8px}.act button{background:none;color:var(--link);padding:0 10px;font-size:15px}.act button:hover{text-decoration:underline}
+
+.all{margin-top:36px}.all section{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:16px 32px;padding:32px 0;border-top:1px solid var(--line)}
+.all ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px clamp(24px,4vw,56px)}.all b,.all span{display:block}.all b{font-weight:600}.all span{color:var(--soft);font-size:16px}
+
+img{display:block;max-width:100%;height:auto;border-radius:12px}
+.order{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:36px clamp(28px,5vw,72px);align-items:center}.order img{border:10px solid #16191b;border-radius:26px}.order .kader{border:1px solid var(--line);border-radius:14px}.line{padding-top:0}.page{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
+
+.deep{background:var(--teal);color:#fff}.deep p,.steps p{color:#d9ebe8}.steps p{margin-top:4px}
+.link{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px clamp(32px,6vw,90px);align-items:center}
+.steps{list-style:none;padding:0;margin:32px 0 0;display:grid;gap:22px}
+.net{width:100%}.priv{margin-top:clamp(48px,6vw,80px);border-top:1px solid #ffffff40;padding-top:36px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}.priv p{margin-top:6px}
+footer{background:var(--deep);color:#d9ebe8;padding:32px max(5vw,16px) 40px;font-size:15px}footer .in{display:flex;flex-wrap:wrap;gap:8px 28px}footer a{color:#fff}footer p{flex-basis:100%;font-size:14px;max-width:none}
+@media(max-width:820px){.stage,.link,.priv,.duo,.order,.drie,.study,.all section{grid-template-columns:minmax(0,1fr)}.pad{grid-column:1;grid-row:auto;max-width:460px;width:100%;margin:auto}.mac{padding:0 2%}.page img{order:1}}
+@media(max-width:560px){nav{column-gap:16px}nav a{font-size:16px}nav a:first-child{font-size:19px;gap:8px}nav a[href="#koppelen"],nav a[href="#prijs"],nav a:last-child{display:none}.all ul,dl>div{grid-template-columns:minmax(0,1fr)}.ctl #add{margin-left:0;width:100%}.ctl button{padding:0 13px;font-size:15px}.sheet{font-size:19px;padding:22px 16px}}
+</style></head><body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="s0" viewBox="0 0 800 500"><rect width="800" height="500" fill="#fff"/>
+<text x="50" y="86" font-size="46" font-weight="700" fill="#16191b">Ohm's law</text>
+<text x="50" y="180" font-size="42" fill="#16191b">V = R × I</text><text x="50" y="236" font-size="25" fill="#16191b">Power: P = V × I</text>
+<g fill="#f5922f"><path d="M400 400h32v-34h-32zM446 400h32v-68h-32zM492 400h32v-102h-32zM538 400h32v-136h-32zM584 400h32v-170h-32zM630 400h32v-204h-32zM676 400h32v-238h-32z"/></g>
+<path d="M386 130v270h340" fill="none" stroke="#16191b" stroke-width="3"/><text x="400" y="436" font-size="21" fill="#16191b">Current as a function of voltage</text></symbol>
+<symbol id="s1" viewBox="0 0 800 500"><rect width="800" height="500" fill="#fdfcf5"/>
+<text x="50" y="76" font-size="42" font-weight="700" fill="#1c3b22">The plant cell</text>
+<path d="M84 150q4-38 44-40l330-6q44 0 48 40l6 240q0 46-44 50l-330 6q-46 0-50-44z" fill="#6fa647"/>
+<path d="M100 156q4-28 32-30l322-6q32 0 34 28l6 232q0 32-32 34l-322 6q-32 0-34-30z" fill="#cfe5a3"/>
+<path d="M210 210q60-50 150-30 80 20 74 90-6 90-100 104-110 14-136-54-20-64 12-110z" fill="#a8d5e8"/><path d="M226 222q56-42 130-24" fill="none" stroke="#d9f0f8" stroke-width="9" stroke-linecap="round"/>
+<circle cx="156" cy="344" r="44" fill="#9a6fb8"/><circle cx="148" cy="336" r="17" fill="#6b4390"/>
+<g fill="#3e7d32"><ellipse cx="152" cy="192" rx="32" ry="18" transform="rotate(-30 152 192)"/><ellipse cx="450" cy="184" rx="30" ry="17" transform="rotate(50 450 184)"/><ellipse cx="438" cy="372" rx="32" ry="18" transform="rotate(-25 438 372)"/><ellipse cx="270" cy="396" rx="30" ry="14"/></g>
+<g stroke="#1c3b22" stroke-width="2.5"><path d="M380 270 560 200M466 186 560 145M170 360 560 330M506 400l54-8"/></g>
+<g font-size="25" fill="#1c3b22"><text x="570" y="153">Chloroplast</text><text x="570" y="208">Vacuole</text><text x="570" y="338">Nucleus</text><text x="570" y="400">Cell wall</text></g></symbol>
+<symbol id="s2" viewBox="0 0 800 500"><rect width="800" height="500" fill="#cbe8f4"/><circle cx="110" cy="150" r="46" fill="#f9c440"/>
+<path d="M430 430 590 170 660 270 700 220 800 350V500H400z" fill="#7d8f8a"/><path d="M590 170 660 270 700 220 800 350V500H640z" fill="#63756f"/><path d="m590 170-34 56 22 14 16-14 20 20 12-22z" fill="#fff"/>
+<path d="M380 430q130-60 420-40v110H340z" fill="#6fa647"/><path d="M0 400q120-14 230 0t220 40l-20 60H0z" fill="#2d7fae"/><path d="M0 430q120-14 230 0t190 40l-10 30H0z" fill="#22668f"/>
+<g fill="#fff"><circle cx="420" cy="130" r="40"/><circle cx="470" cy="108" r="50"/><circle cx="526" cy="130" r="42"/><rect x="400" y="126" width="150" height="46" rx="23"/></g>
+<path d="m440 190-12 30M480 190l-12 30M520 190l-12 30M460 230l-12 30M500 230l-12 30" stroke="#2d7fae" stroke-width="6" stroke-linecap="round"/>
+<g fill="none" stroke="#d2352b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M200 380q-30-70 10-140m-20 16 20-18 14 22M260 190q50-60 110-66m-20-14 22 14-18 18M620 400q-70 40-140 38m20-18-22 18 22 16"/></g>
+<g font-size="24" font-weight="600" fill="#12292b"><text x="222" y="306">Evaporation</text><text x="176" y="116">Condensation</text><text x="318" y="222">Precipitation</text><text x="600" y="450">Runoff</text></g>
+<text x="40" y="60" font-size="36" font-weight="700" fill="#12292b">The water cycle</text></symbol>
+<pattern id="ruled" width="600" height="36" patternUnits="userSpaceOnUse"><path d="M0 35.5h600" stroke="#ccd6e0" stroke-width="1.3"/></pattern>
+</defs></svg>
+
+<header class="band hero"><div class="in">
+<nav aria-label="Main menu"><a href="#top" id="top"><img src="icoon.svg" width="38" height="38" alt="">Jotpaw</a><a href="#functies">Features</a><a href="#koppelen">Pairing</a><a href="#prijs">Price</a><a href="nl.html" lang="nl" hreflang="nl">Nederlands</a><a href="privacy.html">Privacy</a></nav>
+<div class="stage">
+<div class="lead"><h1>Your Mac screen in your iPad notes</h1><p>On your iPad, drag a frame over your Mac screen and that part lands on your page. You can try it below.</p><p class="st">In development, not yet in the App Store</p></div>
+<div class="mac"><div class="ctl" id="ctl"><button data-s="0" aria-pressed="true">Physics</button><button data-s="1" aria-pressed="false">Biology</button><button data-s="2" aria-pressed="false">Geography</button><button id="add">Add frame</button></div>
+<div class="lid"><svg id="slide" viewBox="0 0 800 500" role="img" aria-label="Sample slide on the Mac screen. Drag a frame to clip."><use id="cur" href="#s0"/><path id="dim" fill="#04262840" fill-rule="evenodd"/><rect id="crop" fill="none" stroke="#0d5c5c" stroke-width="5" stroke-dasharray="16 9"/></svg></div><div class="base"></div></div>
+<div class="pad"><div class="glass"><div class="top"><b>Notes</b><button id="undo" aria-label="Undo"><svg viewBox="0 0 24 24" width="24" style="margin:auto" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5 4 9l4 4M4 9h10a5 5 0 0 1 0 10h-4"/></svg></button><button id="prev" aria-label="Previous page">‹</button><span id="nr" aria-live="polite">1 / 1</span><button id="next" aria-label="Next page">›</button></div>
+<svg id="page" viewBox="0 0 600 780" role="img" aria-label="Notes page with your clippings. Draw on it with your mouse or pen."><rect y="36" width="600" height="744" fill="url(#ruled)"/><g id="items"></g></svg></div></div>
+</div></div></header>
+
+<main>
+<section class="band"><div class="in duo"><div><h2>Why this app exists</h2><p>Studying on an iPad works well until you need something from your computer. Then you put down your pencil, take a screenshot, send it over and go looking for it.</p><p>Jotpaw skips all that. You see your Mac on your iPad, draw a frame around what you need and carry on writing.</p></div>
+<img class="kat" src="poot.svg" width="1200" height="680" alt="A cat behind an iPad pulls a picture off a Mac's screen with its paw"></div></section>
+
+<section class="band line"><div class="in order page"><img src="scherm-en.jpg" width="1100" height="1407" loading="lazy" alt="The app with the screen of a MacBook Air at the top and a page of handwritten notes below">
+<div><h2>Your Mac next to your page</h2><p>Keep the screen docked above your notes, or call it up only when you need it. Your finger scrolls, your pencil clips.</p>
+<h3 class="sub">How to call it up</h3><dl><div><dt>Hold your pencil still</dt><dd>Rest it on an empty bit of paper for a moment. This works with every Apple Pencil.</dd></div>
+<div><dt>Squeeze</dt><dd>With Apple Pencil Pro.</dd></div>
+<div><dt>Double-tap</dt><dd>With Apple Pencil Pro and the 2nd generation. You can also use this gesture for the eraser.</dd></div>
+<div><dt>The toolbar button</dt><dd>It's always there if you'd rather tap.</dd></div></dl></div></div></section>
+
+<section class="band tint"><div class="in"><h2>Studying from your own notes</h2><p>Cover a word, a formula or part of a slide and quiz yourself. Every covered part also becomes a practice card. What you know comes back after longer and longer breaks. What you don't, you'll see again today.</p>
+<div class="study"><figure><div class="sheet" id="tapes"></div><figcaption><span>Tap a strip to look underneath.</span><span class="act"><button data-t="0">Cover all</button><button data-t="1">Show all</button></span></figcaption></figure>
+<figure><img src="oefenen-en.jpg" width="1200" height="526" loading="lazy" alt="Practice card in the app: a sentence about the plant cell with its last word covered"><figcaption><span>A practice card in the app.</span></figcaption></figure></div>
+<div class="drie"><div><h3>Audio with your notes</h3><p>Record the class while you write. Tap a word later and you'll hear what was being said at the time.</p></div>
+<div><h3>Follow slides</h3><p>When there's a presentation on your Mac, Jotpaw turns every new slide into a page with room to write below it.</p></div>
+<div><h3>Straight shapes</h3><p>Draw a circle, line, triangle or rectangle and hold your pencil still at the end. The shape snaps into place and stays editable.</p></div></div></div></section>
+
+<section class="band"><div class="in order page"><img class="kader" src="papier-en.jpg" width="900" height="1316" loading="lazy" alt="Paper options in the app: fifteen kinds of paper in three groups, with spacing, margin and line color below">
+<div><h2>Paper in real millimeters</h2><p>A 5 mm grid is 5 mm when you print the page on A4. There are fifteen kinds of paper, from plain lines to Cornell and music staves. You set the spacing, color and strength of the lines.</p><p>Pages scroll continuously. If you'd rather turn them one at a time, there's a setting for that.</p></div></div></section>
+
+<section class="band line"><div class="in order"><div><h2>Folders for each subject</h2><p>Folders can go inside other folders, and each has its own color.</p><p>Choose once where your backup goes, for example iCloud Drive. Jotpaw updates it each time you close a notebook, with a PDF if you want one.</p></div>
+<img src="mappen-en.jpg" width="1400" height="626" loading="lazy" alt="Notebooks in the app: folders for geography, biology, exams and physics, with four notebooks below them"></div></section>
+
+<section class="band line" id="functies"><div class="in"><h2>All features</h2><div class="all">
+<section><h3>Your Mac screen</h3><ul><li><b>Clip with a frame</b><span>Drag over the part you want and it lands on your page in full resolution.</span></li><li><b>A whole window in one tap</b><span>Tap a window, or add the entire screen.</span></li><li><b>Beside or on top</b><span>Dock your Mac screen next to your page, or let it float in and disappear again.</span></li><li><b>Scroll from your iPad</b><span>Your finger scrolls the Mac, your pencil clips.</span></li><li><b>Follow slides</b><span>Every new slide gets its own page automatically.</span></li><li><b>Multiple displays</b><span>Choose which of your Mac&#x27;s displays you want to see.</span></li></ul></section>
+<section><h3>Writing</h3><ul><li><b>Five kinds of pens</b><span>Ballpoint, fountain pen, fineliner, pencil and highlighter, in any color and width.</span></li><li><b>Clean shapes</b><span>Draw a line, circle, triangle or rectangle and hold still for a moment. The shape pen does it right away.</span></li><li><b>Editable shapes</b><span>Tap a shape to move, resize, rotate or copy it, or to change its color and width.</span></li><li><b>Scribble to erase</b><span>Scribble back and forth over anything that can go.</span></li><li><b>Feel what your pencil does</b><span>Apple Pencil Pro gives a small tap when a line snaps straight or you scribble something away. With any pencil you also see it on the page.</span></li><li><b>Eraser, lasso and ruler</b><span>Erase a whole stroke or only the part you rub.</span></li><li><b>Fifteen kinds of paper</b><span>From lines, grids and graph paper to Cornell, music staves, hexagons and a daily, weekly or monthly planner, in six colors.</span></li><li><b>Lines your way</b><span>Set how many millimeters are between them, their color and how strong they are. You can add a margin too.</span></li><li><b>Toolbar where you want it</b><span>Drag it to the left, the right or the bottom.</span></li><li><b>Write with your finger</b><span>For when your pencil is out of battery.</span></li></ul></section>
+<section><h3>Studying</h3><ul><li><b>Cover the answers</b><span>Tape over parts of your notes and tap them to test yourself.</span></li><li><b>Practice cards</b><span>Every covered part becomes a card. What you know comes back at longer and longer intervals.</span></li><li><b>Record audio</b><span>Tap something you wrote and hear what was being said at that moment. Play it slower or faster.</span></li><li><b>Search everything</b><span>Search titles, typed text, clippings and your handwriting.</span></li></ul></section>
+<section><h3>Adding</h3><ul><li><b>PDFs</b><span>Write directly on your course material, or turn it into a new notebook.</span></li><li><b>Scan paper</b><span>Use the camera to put paper sheets in your notebook.</span></li><li><b>Photos</b><span>Insert them or paste them on your page.</span></li><li><b>Typed text</b><span>In four colors, regular or bold.</span></li><li><b>Move things around</b><span>Drag clippings and text, or make them larger and smaller.</span></li></ul></section>
+<section><h3>Organizing</h3><ul><li><b>Folders in folders</b><span>By year, by subject, by chapter, each with its own color.</span></li><li><b>Covers with a color and pattern</b><span>So you recognize every notebook at a glance.</span></li><li><b>Favorites and sorting</b><span>Your most important notebooks first, the rest by name or date.</span></li><li><b>Bookmarks</b><span>Mark pages and find them again right away.</span></li><li><b>Continuous scrolling</b><span>Your pages flow on below each other. Prefer one at a time? That&#x27;s up to you.</span></li><li><b>Keep dragging</b><span>Drag past the bottom of your page and you get a new one.</span></li><li><b>Arrange pages</b><span>Move or duplicate them in the overview.</span></li><li><b>Trash</b><span>You can restore a deleted notebook for 30 days.</span></li></ul></section>
+<section><h3>Saving and sharing</h3><ul><li><b>Automatic backup</b><span>Choose a folder, for example in iCloud Drive. Your folders stay the same there.</span></li><li><b>As PDF too</b><span>Read your notes on any device, even without the app.</span></li><li><b>Restore</b><span>Get everything back from a backup. Nothing is ever overwritten.</span></li><li><b>Share</b><span>Send a notebook or a whole folder.</span></li></ul></section>
+</div></div></section>
+
+<section class="band tint" id="prijs"><div class="in duo"><div><h2>Price</h2><p>Jotpaw is still in development. This will be the price once it's in the App Store.</p></div>
+<div class="prijs"><p class="big">€9.99 per year</p><p>The first 7 days are free. The Mac app is free.</p></div></div></section>
+
+<section class="band deep" id="koppelen"><div class="in"><div class="link"><div><h2>Pair once</h2><ol class="steps">
+<li><h3>Open Jotpaw on your Mac</h3><p>You give permission to show your screen once.</p></li>
+<li><h3>Type the pairing code on your iPad</h3><p>After that, your iPad and Mac find each other automatically.</p></li>
+<li><h3>Clip and write</h3><p>You need an iPad with iPadOS 17 and a Mac with macOS 14, or newer.</p></li></ol></div>
+<svg class="net" viewBox="0 0 560 330" role="img" aria-label="The pairing code is on the Mac and you type it on the iPad."><rect x="10" y="40" width="330" height="214" rx="14" fill="#16191b"/><rect x="22" y="52" width="306" height="188" rx="5" fill="#d8ebe6"/><path d="M-6 254h362l-14 18H8z" fill="#b9c6c8"/><rect x="70" y="86" width="210" height="116" rx="14" fill="#fff"/><text x="175" y="122" text-anchor="middle" font-size="17" fill="#4b6164">Pairing code</text><text x="175" y="168" text-anchor="middle" font-size="32" font-weight="700" fill="#0d5c5c">K7QM-4XHP</text>
+<rect x="330" y="82" width="190" height="244" rx="20" fill="#16191b" stroke="#0d5c5c" stroke-width="6"/><rect x="345" y="97" width="160" height="214" rx="9" fill="#fff"/><text x="425" y="160" text-anchor="middle" font-size="17" fill="#4b6164">Type the code</text><rect x="357" y="176" width="136" height="46" rx="10" fill="#e8f1ef"/><text x="425" y="207" text-anchor="middle" font-size="20" font-weight="700" fill="#0d5c5c">K7QM-4X</text><path d="M477 187v24" stroke="#d2352b" stroke-width="3"/><rect x="375" y="244" width="100" height="36" rx="18" fill="#f7b840"/><text x="425" y="268" text-anchor="middle" font-size="16" font-weight="600" fill="#12292b">Pair</text></svg></div>
+<div class="priv"><div><h3>Only your own network</h3><p>The picture travels encrypted from your Mac to your iPad and never goes over the internet.</p></div><div><h3>Notes on your iPad</h3><p>And in your backup folder, if you choose one. Nowhere else.</p></div><div><h3>No account</h3><p>No sign-up, no ads and no analytics. <a href="privacy.html" style="color:var(--sun)">Read the full privacy policy</a></p></div></div>
+</div></section>
+</main>
+<footer><div class="in"><span>Jotpaw, made by Jarne Serneels</span><a href="mailto:jaser@telenet.be">jaser@telenet.be</a><a href="privacy.html">Privacy</a><p>Pictures of the app are real screenshots with sample notes. The demo at the top is a drawing. Apple Pencil, iPad and Mac are trademarks of Apple Inc.</p></div></footer>
+
+<script>{
+const $=s=>document.querySelector(s),slide=$('#slide'),page=$('#page'),items=$('#items');
+let cur=0,box={x:36,y:130,w:290,h:124},from=null,line=null,at=0;
+const hand=(x,y,t)=>({html:`<text class="h" x="${x}" y="${y}" font-size="26" fill="#1b3f8f">${t}</text>`,b:0});
+const clip=(s,b,y,w)=>({b:y+b.h*w/b.w,html:`<svg x="40" y="${y}" width="${w}" height="${b.h*w/b.w}" viewBox="${b.x} ${b.y} ${b.w} ${b.h}"><use href="#s${s}" width="800" height="500"/></svg>`});
+const pages=[[clip(0,{x:376,y:120,w:380,h:330},40,340),hand(394,138,'more voltage'),hand(394,174,'= more current!'),{b:0,html:'<path d="M400 190q80 10 160-4" fill="none" stroke="#d2352b" stroke-width="4" stroke-linecap="round"/>'}]];
+const frame=()=>{const{x,y,w,h}=box;for(const[k,v]of[['x',x],['y',y],['width',w],['height',h]])$('#crop').setAttribute(k,v);$('#dim').setAttribute('d',`M0 0h800v500H0zM${x} ${y}h${w}v${h}h${-w}z`)};
+const draw=()=>{items.innerHTML=pages[at].map(i=>`<g>${i.html}</g>`).join('');$('#nr').textContent=`${at+1} / ${pages.length}`;$('#prev').disabled=!at;$('#next').disabled=at===pages.length-1;$('#undo').disabled=!pages[at].length};
+const add=()=>{const w=Math.min(Math.max(box.w*.8,200),520,box.w*640/box.h),h=box.h*w/box.w;let y=Math.max(16,...pages[at].map(i=>i.b))+24;if(y+h>764){pages.splice(++at,0,[]);y=40}pages[at].push(clip(cur,box,y,w));draw()};
+const spot=(e,el,W,H)=>{const r=el.getBoundingClientRect();return{x:Math.min(Math.max((e.clientX-r.left)/r.width*W,0),W),y:Math.min(Math.max((e.clientY-r.top)/r.height*H,0),H)}};
+let old;
+slide.onpointerdown=e=>{if(e.button)return;old=box;from=spot(e,slide,800,500);slide.setPointerCapture(e.pointerId)};
+slide.onpointermove=e=>{if(!from)return;const p=spot(e,slide,800,500);box={x:Math.min(p.x,from.x),y:Math.min(p.y,from.y),w:Math.abs(p.x-from.x),h:Math.abs(p.y-from.y)};frame()};
+slide.onpointerup=()=>{if(!from)return;from=null;if(box!==old&&box.w>24&&box.h>24)add();else{box=old;frame()}};
+slide.onpointercancel=()=>{if(from){from=null;box=old;frame()}};
+const starts=[box,{x:70,y:92,w:456,h:360},{x:186,y:66,w:474,h:210}];
+$('#ctl').onclick=e=>{const s=e.target.dataset.s;if(e.target.id==='add')add();if(!s)return;cur=+s;$('#cur').setAttribute('href','#s'+s);box=starts[cur];frame();for(const b of document.querySelectorAll('[data-s]'))b.setAttribute('aria-pressed',b===e.target)};
+$('#undo').onclick=()=>{pages[at].pop();draw()};$('#prev').onclick=()=>{at--;draw()};$('#next').onclick=()=>{at++;draw()};
+page.addEventListener('touchstart',e=>{if(e.touches[0].touchType==='stylus')e.preventDefault()},{passive:false});
+page.onpointerdown=e=>{if(e.pointerType==='touch'||e.button)return;const p=spot(e,page,600,780);line={b:0,d:`M${p.x} ${p.y}l0 .1`};pages[at].push(line);page.setPointerCapture(e.pointerId);ink()};
+const ink=()=>{line.html=`<path d="${line.d}" fill="none" stroke="#1f5fd6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`;draw()};
+page.onpointermove=e=>{if(!line)return;const p=spot(e,page,600,780);line.d+=`L${p.x.toFixed(1)} ${p.y.toFixed(1)}`;ink()};
+page.onpointerup=page.onpointercancel=()=>{line=null};
+frame();draw();
+$('#tapes').innerHTML=[['The ','nucleus',' holds the DNA.',0],['Chloroplasts do ','photosynthesis','.',1],['The ','cell wall',' keeps the cell firm.',0],['The vacuole is mostly ','water','.',0]].map(([a,b,c,o])=>`<div>${a}<button class="tape" aria-pressed="${!!o}" aria-label="${o?b:'Covered answer'}" data-w="${b}">${b}</button>${c}</div>`).join('');
+const flip=(b,on)=>{b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?b.dataset.w:'Covered answer')};
+$('#tapes').onclick=e=>{if(e.target.dataset.w)flip(e.target,e.target.getAttribute('aria-pressed')!=='true')};
+$('.act').onclick=e=>{const t=e.target.dataset.t;if(t)document.querySelectorAll('.tape').forEach(b=>flip(b,t==='1'))};
+}</script></body></html>
