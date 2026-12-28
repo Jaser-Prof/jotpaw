@@ -103,6 +103,15 @@ $('#les').onclick = $('#uit').onclick = e => {
   $('#tijd').textContent = `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`; $('#stand').style.left = t / 27.1 + '%';
 };
 
+// Filmpje: speelt alleen als het in beeld is, en niet vanzelf voor wie liever weinig beweging ziet.
+const film = $('#film');
+if (film) {
+  const k = $('#filmknop'); let zelfGestopt = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  film.onplay = () => { k.textContent = k.dataset.stop }; film.onpause = () => { k.textContent = k.dataset.speel };
+  k.onclick = () => { zelfGestopt = !film.paused; zelfGestopt ? film.pause() : film.play() };
+  new IntersectionObserver(([e]) => { if (!e.isIntersecting) film.pause(); else if (!zelfGestopt) film.play().catch(() => {}) }, { threshold: .4 }).observe(film);
+}
+
 // Donker papier: het blad verandert, de inkt schuift mee zoals in de app.
 $('.tinten').onclick = e => {
   const b = e.target.closest('button'), n = $('#nacht'); if (!b) return;
