@@ -111,7 +111,7 @@ $$('.doek').forEach(d => {
   const naam = () => { speel.textContent = f.ended ? speel.dataset.weer : f.paused ? speel.dataset.speel : speel.dataset.stop };
   f.muted = true; f.onplay = f.onpause = naam; f.onended = () => { vanzelf = false; naam() }; geluid.hidden = 'stil' in f.dataset;
   speel.onclick = () => { vanzelf = false; f.paused ? start() : f.pause() };
-  geluid.onclick = () => { vanzelf = false; f.muted = false; f.currentTime = 0; f.controls = true; $('.bij', d).hidden = true; f.focus({ preventScroll: true }); start() };
+  geluid.onclick = () => { $$('.doek video').forEach(v => v !== f && v.pause()); vanzelf = false; f.muted = false; f.currentTime = 0; f.controls = true; $('.bij', d).hidden = true; f.focus({ preventScroll: true }); start() };
   new IntersectionObserver(([e]) => {
     if (document.fullscreenElement || f.webkitDisplayingFullscreen) return;
     if (!e.isIntersecting) f.pause(); else if (vanzelf) start();
