@@ -111,3 +111,4 @@ footer{margin-top:clamp(88px,12vw,150px);color:#fff;background:#0d5c5c url("data
 @media(prefers-color-scheme:dark){.cornell{padding:0 16px}}}
 
 @media(max-width:940px){.rooster small{display:none}}@media(max-width:350px){.rooster>*{font-size:12.5px}}
+.stand a{color:inherit}#haal{scroll-margin-top:40vh}
